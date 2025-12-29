@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IELTS Writing Task 2 – Topic Vocabulary Playbook</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg:#0b0f1a;--panel:#0f1629;--card:#111b33;--text:#e7ecff;--muted:#aab4e6;
+  --accent:#7aa2ff;--border:rgba(255,255,255,.1)
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui;background:#0b0f1a;color:var(--text)}
+header{position:sticky;top:0;background:#0f1629;padding:14px;border-bottom:1px solid var(--border)}
+h1{margin:0;font-size:20px}
+input{margin-top:10px;width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:#0b0f1a;color:#fff}
+main{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+aside{border-right:1px solid var(--border);padding:12px}
+section{padding:16px}
+.topic{padding:8px;border-radius:8px;cursor:pointer}
+.topic:hover{background:#1b2545}
+.topic.active{background:#253a7d}
+.card{border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px}
+.term{font-size:18px;font-weight:800}
+.muted{color:var(--muted)}
+ul{margin:6px 0 0 18px}
+</style>
+</head>
+
+<body>
+<header>
+<h1>IELTS Writing Task 2 – Topic Vocabulary Playbook</h1>
+<input id="search" placeholder="Search phrase (e.g. pollution, tuition, crime)">
+</header>
+
+<main>
+<aside id="topics"></aside>
+<section id="content">
+<p class="muted">Select a topic or search a phrase.</p>
+</section>
+</main>
+
+<script>
+const DATA = [
+{ id:"Education", phrases:[
+["equal access to education","tiếp cận giáo dục bình đẳng","Governments should ensure equal access to education."],
+["a well-rounded education","giáo dục toàn diện","Schools should provide a well-rounded education."],
+["exam-oriented system","hệ thống nặng thi cử","An exam-oriented system increases stress."],
+["academic pressure","áp lực học tập","Students face heavy academic pressure."],
+["critical thinking skills","tư duy phản biện","Education should develop critical thinking skills."],
+["practical skills","kỹ năng thực tiễn","Universities should teach practical skills."],
+["tuition fees","học phí","High tuition fees limit access to university."],
+["lifelong learning","học suốt đời","Lifelong learning is essential today."],
+["quality of teaching","chất lượng giảng dạy","Quality of teaching affects outcomes."],
+["vocational training","đào tạo nghề","Vocational training offers job-ready skills."],
+["education inequality","bất bình đẳng giáo dục","Education inequality remains serious."],
+["learning environment","môi trường học tập","A positive learning environment motivates students."],
+["dropout rates","tỷ lệ bỏ học","Poverty increases dropout rates."],
+["distance learning","học từ xa","Distance learning improves access."],
+["education reform","cải cách giáo dục","Education reform is necessary."]
+]},
+{ id:"Environment", phrases:[
+["reduce carbon emissions","giảm khí thải carbon","Public transport can reduce carbon emissions."],
+["climate change","biến đổi khí hậu","Climate change threatens ecosystems."],
+["air pollution","ô nhiễm không khí","Air pollution harms public health."],
+["renewable energy","năng lượng tái tạo","Renewable energy is sustainable."],
+["plastic waste","rác thải nhựa","Plastic waste pollutes oceans."],
+["environmental protection","bảo vệ môi trường","Governments must protect the environment."],
+["fossil fuels","nhiên liệu hóa thạch","Fossil fuels cause global warming."],
+["greenhouse gases","khí nhà kính","Factories emit greenhouse gases."],
+["recycling programs","chương trình tái chế","Recycling programs reduce waste."],
+["public awareness","nhận thức cộng đồng","Public awareness changes behaviour."],
+["deforestation","phá rừng","Deforestation destroys habitats."],
+["carbon footprint","dấu chân carbon","People should reduce their carbon footprint."],
+["sustainable lifestyle","lối sống bền vững","A sustainable lifestyle reduces waste."],
+["environmental damage","tổn hại môi trường","Industry causes environmental damage."],
+["long-term solution","giải pháp dài hạn","Renewable energy is a long-term solution."]
+]},
+{ id:"Technology", phrases:[
+["technological advancement","tiến bộ công nghệ","Technological advancement changes society."],
+["digital divide","khoảng cách số","The digital divide affects rural areas."],
+["data privacy","quyền riêng tư dữ liệu","Data privacy is a major concern."],
+["automation","tự động hóa","Automation replaces manual jobs."],
+["job displacement","mất việc","Automation causes job displacement."],
+["boost productivity","tăng năng suất","Technology boosts productivity."],
+["remote working","làm việc từ xa","Remote working saves time."],
+["screen time","thời gian dùng màn hình","Excessive screen time harms health."],
+["artificial intelligence","trí tuệ nhân tạo","AI transforms industries."],
+["cyber security","an ninh mạng","Cyber security protects data."],
+["digital skills","kỹ năng số","Digital skills are essential."],
+["technology addiction","nghiện công nghệ","Technology addiction affects youth."],
+["online learning","học trực tuyến","Online learning improves access."],
+["user-friendly","dễ sử dụng","User-friendly apps attract users."],
+["innovation","đổi mới","Innovation drives growth."]
+]},
+{ id:"Health", phrases:[
+["a balanced diet","chế độ ăn cân bằng","A balanced diet improves health."],
+["sedentary lifestyle","lối sống ít vận động","A sedentary lifestyle causes obesity."],
+["mental well-being","sức khỏe tinh thần","Exercise improves mental well-being."],
+["junk food consumption","ăn đồ ăn nhanh","Junk food consumption causes disease."],
+["public health","y tế cộng đồng","Public health affects society."],
+["preventive healthcare","y tế phòng ngừa","Preventive healthcare saves costs."],
+["healthcare system","hệ thống y tế","A strong healthcare system is vital."],
+["chronic diseases","bệnh mãn tính","Chronic diseases are increasing."],
+["physical activity","vận động thể chất","Physical activity improves fitness."],
+["health awareness","nhận thức sức khỏe","Health awareness reduces illness."],
+["medical expenses","chi phí y tế","Medical expenses burden families."],
+["healthy lifestyle","lối sống lành mạnh","A healthy lifestyle prevents disease."],
+["obesity rates","tỷ lệ béo phì","Obesity rates are rising."],
+["mental health issues","vấn đề tâm lý","Teenagers face mental health issues."],
+["public health campaigns","chiến dịch y tế","Public health campaigns raise awareness."]
+]},
+{ id:"Work", phrases:[
+["work-life balance","cân bằng công việc","Work-life balance reduces stress."],
+["job satisfaction","sự hài lòng công việc","Salary affects job satisfaction."],
+["career prospects","triển vọng nghề nghiệp","Education improves career prospects."],
+["remote work","làm việc từ xa","Remote work increases flexibility."],
+["job security","ổn định việc làm","Job security affects well-being."],
+["competitive salaries","lương cạnh tranh","Competitive salaries attract talent."],
+["burnout","kiệt sức","Burnout reduces productivity."],
+["long working hours","giờ làm dài","Long working hours harm health."],
+["employment opportunities","cơ hội việc làm","Technology creates employment opportunities."],
+["skills training","đào tạo kỹ năng","Skills training improves employability."],
+["unemployment rate","tỷ lệ thất nghiệp","Unemployment rate affects society."],
+["job market","thị trường lao động","The job market is competitive."],
+["workplace stress","căng thẳng nơi làm việc","Workplace stress lowers performance."],
+["career development","phát triển nghề nghiệp","Training supports career development."],
+["employee well-being","phúc lợi nhân viên","Employee well-being boosts loyalty."]
+]},
+{ id:"Crime", phrases:[
+["crime rate","tỷ lệ tội phạm","Crime rate is increasing."],
+["violent crime","tội phạm bạo lực","Violent crime threatens safety."],
+["law enforcement","thực thi pháp luật","Law enforcement maintains order."],
+["harsh punishment","hình phạt nặng","Harsh punishment deters crime."],
+["rehabilitation programs","chương trình cải tạo","Rehabilitation programs reduce reoffending."],
+["repeat offenders","tái phạm","Repeat offenders need support."],
+["root causes of crime","nguyên nhân gốc","Poverty is a root cause of crime."],
+["prison sentences","án tù","Long prison sentences are costly."],
+["community safety","an ninh cộng đồng","Community safety is essential."],
+["crime prevention","phòng chống tội phạm","Education aids crime prevention."],
+["youth crime","tội phạm trẻ","Youth crime is concerning."],
+["drug abuse","lạm dụng ma túy","Drug abuse fuels crime."],
+["social inequality","bất bình đẳng xã hội","Inequality leads to crime."],
+["justice system","hệ thống tư pháp","Justice system must be fair."],
+["public security","an ninh công cộng","Public security builds trust."]
+]},
+{ id:"Government", phrases:[
+["public services","dịch vụ công","Public services improve quality of life."],
+["allocate public funds","phân bổ ngân sách","Governments allocate public funds."],
+["raise taxes","tăng thuế","Governments raise taxes for services."],
+["social welfare","phúc lợi xã hội","Social welfare protects the poor."],
+["infrastructure investment","đầu tư hạ tầng","Infrastructure investment boosts growth."],
+["public spending","chi tiêu công","Public spending affects budgets."],
+["policy implementation","thực thi chính sách","Policy implementation is crucial."],
+["government intervention","can thiệp chính phủ","Government intervention may be needed."],
+["income inequality","chênh lệch thu nhập","Income inequality causes tension."],
+["economic growth","tăng trưởng kinh tế","Policies support economic growth."],
+["public healthcare","y tế công","Public healthcare ensures access."],
+["public education","giáo dục công","Public education promotes equality."],
+["regulate industries","quản lý ngành","Governments regulate industries."],
+["national budget","ngân sách quốc gia","National budget limits spending."],
+["public accountability","trách nhiệm công","Public accountability builds trust."]
+]},
+{ id:"Media", phrases:[
+["social media","mạng xã hội","Social media spreads information."],
+["misinformation","tin giả","Misinformation misleads people."],
+["media influence","ảnh hưởng truyền thông","Media influence shapes opinions."],
+["advertising pressure","áp lực quảng cáo","Advertising pressure affects consumers."],
+["consumer behaviour","hành vi tiêu dùng","Ads influence consumer behaviour."],
+["freedom of speech","tự do ngôn luận","Freedom of speech is vital."],
+["media literacy","hiểu biết truyền thông","Media literacy reduces fake news."],
+["target audience","khán giả mục tiêu","Ads target a specific audience."],
+["misleading advertising","quảng cáo sai","Misleading advertising harms trust."],
+["online content","nội dung trực tuyến","Online content spreads fast."],
+["digital platforms","nền tảng số","Digital platforms dominate media."],
+["news consumption","tiêu thụ tin tức","News consumption is changing."],
+["privacy concerns","lo ngại riêng tư","Social media raises privacy concerns."],
+["regulate advertising","quản lý quảng cáo","Governments regulate advertising."],
+["protect children","bảo vệ trẻ em","Rules protect children online."]
+]},
+{ id:"Globalisation", phrases:[
+["cultural diversity","đa dạng văn hóa","Globalisation increases cultural diversity."],
+["global market","thị trường toàn cầu","Businesses enter the global market."],
+["cultural exchange","giao lưu văn hóa","Tourism encourages cultural exchange."],
+["cultural homogenisation","đồng nhất văn hóa","Global brands cause homogenisation."],
+["international trade","thương mại quốc tế","International trade boosts growth."],
+["economic integration","hội nhập kinh tế","Integration links economies."],
+["global workforce","lao động toàn cầu","Companies hire a global workforce."],
+["outsourcing","thuê ngoài","Outsourcing reduces costs."],
+["traditional values","giá trị truyền thống","Traditions may be weakened."],
+["cross-cultural communication","giao tiếp liên văn hóa","Travel improves communication."],
+["foreign influence","ảnh hưởng nước ngoài","Foreign influence changes lifestyles."],
+["international tourism","du lịch quốc tế","Tourism supports economies."],
+["cultural identity","bản sắc văn hóa","People protect cultural identity."],
+["global brands","thương hiệu toàn cầu","Global brands dominate markets."],
+["economic competition","cạnh tranh kinh tế","Competition increases efficiency."]
+]},
+{ id:"Transport", phrases:[
+["traffic congestion","tắc nghẽn giao thông","Traffic congestion wastes time."],
+["public transport","giao thông công cộng","Public transport reduces congestion."],
+["air pollution","ô nhiễm không khí","Traffic causes air pollution."],
+["urban planning","quy hoạch đô thị","Urban planning improves cities."],
+["commuting time","thời gian đi lại","Long commuting time causes stress."],
+["road safety","an toàn giao thông","Road safety saves lives."],
+["transport infrastructure","hạ tầng giao thông","Infrastructure improves mobility."],
+["private vehicles","xe cá nhân","Private vehicles increase congestion."],
+["pedestrian-friendly","thân thiện người đi bộ","Cities should be pedestrian-friendly."],
+["cycling lanes","làn xe đạp","Cycling lanes encourage cycling."],
+["fuel consumption","tiêu thụ nhiên liệu","Cars increase fuel consumption."],
+["traffic accidents","tai nạn giao thông","Traffic accidents cause deaths."],
+["urbanisation","đô thị hóa","Urbanisation strains transport."],
+["sustainable transport","giao thông bền vững","Sustainable transport reduces pollution."],
+["transport policy","chính sách giao thông","Transport policy shapes cities."]
+]}
+];
+
+const topicsEl=document.getElementById("topics");
+const content=document.getElementById("content");
+const search=document.getElementById("search");
+
+DATA.forEach(t=>{
+  const d=document.createElement("div");
+  d.className="topic";
+  d.textContent=t.id;
+  d.onclick=()=>renderTopic(t);
+  topicsEl.appendChild(d);
+});
+
+function renderTopic(t){
+  document.querySelectorAll(".topic").forEach(x=>x.classList.remove("active"));
+  event.target.classList.add("active");
+  content.innerHTML="";
+  t.phrases.forEach(p=>{
+    content.innerHTML+=`
+    <div class="card">
+      <div class="term">${p[0]}</div>
+      <div class="muted">${p[1]}</div>
+      <ul><li>${p[2]}</li></ul>
+    </div>`;
+  });
+}
+
+search.oninput=()=>{
+  const q=search.value.toLowerCase();
+  content.innerHTML="";
+  DATA.forEach(t=>{
+    t.phrases.forEach(p=>{
+      if(p[0].toLowerCase().includes(q)){
+        content.innerHTML+=`
+        <div class="card">
+          <div class="term">${p[0]}</div>
+          <div class="muted">${p[1]}</div>
+          <ul><li>${p[2]}</li></ul>
+        </div>`;
+      }
+    });
+  });
+};
+</script>
+</body>
+</html>
